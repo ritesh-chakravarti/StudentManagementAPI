@@ -1,4 +1,6 @@
 
+using StudentManagementAPI.Services;
+
 namespace StudentManagementAPI
 {
     public class Program
@@ -12,6 +14,9 @@ namespace StudentManagementAPI
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            builder.Services.AddSingleton<IStudentService, StudentService>();
+
 
             var app = builder.Build();
 

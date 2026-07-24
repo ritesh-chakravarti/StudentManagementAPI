@@ -11,7 +11,7 @@ namespace StudentManagementAPI.Controllers
     {
         private readonly ILogger<StudentController> _logger;
         private readonly IStudentService _studentService;
-        public StudentController(IStudentService studentService, Logger<StudentController> logger)
+        public StudentController(IStudentService studentService, ILogger<StudentController> logger)
         {
             _studentService = studentService;
             _logger = logger;

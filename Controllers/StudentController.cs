@@ -40,6 +40,10 @@ namespace StudentManagementAPI.Controllers
             try
             {
                 _logger.LogInformation("Adding new student: {Student}", student);
+                if (string.IsNullOrWhiteSpace(student.Name))
+                {
+                    return BadRequest("Student name is required.");
+                }
                 var created = _studentService.Add(student);
                 return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
             }

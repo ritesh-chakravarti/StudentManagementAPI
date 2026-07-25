@@ -42,6 +42,7 @@ namespace StudentManagementAPI.Controllers
                 _logger.LogInformation("Adding new student: {Student}", student);
                 if (string.IsNullOrWhiteSpace(student.Name))
                 {
+                    _logger.LogError("Attempted to add a student with an empty name.");
                     return BadRequest("Student name is required.");
                 }
                 var created = _studentService.Add(student);

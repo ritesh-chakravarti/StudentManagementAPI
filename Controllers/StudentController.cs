@@ -37,9 +37,17 @@ namespace StudentManagementAPI.Controllers
         [HttpPost]
         public IActionResult Add(Student student)
         {
-            _logger.LogInformation("Adding new student: {Student}", student);
-            var created = _studentService.Add(student);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            try
+            {
+                _logger.LogInformation("Adding new student: {Student}", student);
+                var created = _studentService.Add(student);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error occurred while adding student: {Student}", student);
+                return StatusCode(StatusCodes.Status500InternalServerError, "An error occurred while adding the student.");
+            }
         }
     }
 }

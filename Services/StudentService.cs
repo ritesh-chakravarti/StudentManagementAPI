@@ -1,30 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using StudentManagementAPI.Data;
 using StudentManagementAPI.Models;
+using System;
+using System.Collections.Generic;
 
 namespace StudentManagementAPI.Services
 {
     public class StudentService : IStudentService
     {
-        // In-memory list just for learning
-        private static readonly List<Student> _students = new List<Student>
+
+        // EF Core DbContext for database operations
+        private readonly StudentManagementDbContext _dbContext;
+
+        // Constructor injects dependencies via Dependency Injection
+        public StudentService(StudentManagementDbContext dbContext)
         {
-            new Student { Id = 1, Name = "Rahul", Age = 20 },
-            new Student { Id = 2, Name = "Priya", Age = 21 }
-        };
+            _dbContext = dbContext;
+        }
+
         public List<Student> GetAll()
         {
-            return _students;
+            return _dbContext.Students.ToList();
         }
         public Student? GetById(int id)
         {
-            return _students.FirstOrDefault(s => s.Id == id);
+            return _dbContext.Students.FirstOrDefault(s => s.Id == id);
         }
         public Student Add(Student student)
         {
-            var nextId = _students.Max(s => s.Id) + 1;
-            student.Id = nextId;
-            _students.Add(student);
+            _dbContext.Students.Add(student);
+            _dbContext.SaveChangesAsync().Wait();
             return student;
         }
     }

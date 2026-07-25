@@ -9,10 +9,12 @@ namespace StudentManagementAPI.Controllers
     [Route("api/[controller]")]
     public class StudentController : ControllerBase
     {
+        private readonly ILogger<StudentController> _logger;
         private readonly IStudentService _studentService;
-        public StudentController(IStudentService studentService)
+        public StudentController(IStudentService studentService, ILogger<StudentController> logger)
         {
             _studentService = studentService;
+            _logger = logger;
         }
         // GET /api/student
         [HttpGet]
@@ -25,6 +27,7 @@ namespace StudentManagementAPI.Controllers
         [HttpGet("{id:int}")]
         public IActionResult GetById(int id)
         {
+            _logger.LogInformation("Fetching student with Id {Id}", id);
             var student = _studentService.GetById(id);
             if (student is null)
                 return NotFound($"Student with Id {id} not found.");
@@ -34,6 +37,7 @@ namespace StudentManagementAPI.Controllers
         [HttpPost]
         public IActionResult Add(Student student)
         {
+            _logger.LogInformation("Adding new student: {Student}", student);
             var created = _studentService.Add(student);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
